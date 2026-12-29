@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thumbnail, Caption &amp; Hook Video Studio — Auto Creator Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">Thumbnail, Caption &amp; Hook Video Studio</div>
+      <div class="header-actions">
+        <a href="mailto:aadityadhakal346@gmail.com" class="support-link">Support: aadityadhakal346@gmail.com</a>
+        <div id="usageBadge" class="usage-badge">Free Credits Left Today: 3 / 3</div>
+        <button id="openUpgradeBtn" class="upgrade-header-btn">Upgrade Pro (NPR 1,000/mo)</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Auto-Create Hook Videos, Thumbnails &amp; Viral Captions</h1>
+      <p>Upload your video or enter your topic to generate a 3–5s scroll-stopping Hook Video, 4-platform thumbnails, and timed .SRT subtitles — zero watermarks.</p>
+    </section>
+
+    <section class="card">
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="topicInput">1. Video Topic or Script</label>
+          <input type="text" id="topicInput" placeholder="e.g., How I gained 10,000 followers in 7 days without showing my face" />
+        </div>
+
+        <div class="form-group">
+          <label for="mediaUpload">2. Upload Video or Photo (Optional)</label>
+          <input type="file" id="mediaUpload" accept="video/*,image/*" />
+          <span class="hint-text">Auto-extracts video clip for Hook Video &amp; frame for Thumbnails.</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="hookDuration">3. Hook Video Length</label>
+          <select id="hookDuration">
+            <option value="3">3 Seconds (Fast Hook)</option>
+            <option value="4" selected>4 Seconds (Recommended)</option>
+            <option value="5">5 Seconds (Story Hook)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="badgeText">4. Hook Badge Sticker</label>
+          <input type="text" id="badgeText" value="MUST WATCH!" />
+        </div>
+
+        <div class="form-group">
+          <label for="themeSelect">5. Color Style</label>
+          <select id="themeSelect">
+            <option value="fire" selected>Red &amp; Gold (High Energy)</option>
+            <option value="electric">Electric Blue &amp; Cyan (Tech / Money)</option>
+            <option value="emerald">Neon Green &amp; Dark (Finance / Growth)</option>
+            <option value="royal">Purple &amp; Pink (Lifestyle / Reels)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="generateBtn" class="primary-btn">Auto-Create Hook Video, Thumbnails &amp; Captions</button>
+      <p id="errorMsg" class="error-text hidden">Please enter your video topic or upload a video first!</p>
+    </section>
+
+    <section id="resultsSection" class="results-grid hidden">
+      <!-- Left Column: 3-5s Auto Hook Video + 4-Platform Thumbnails -->
+      <div class="left-col">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>Auto Hook Video (9:16 Vertical)</h2>
+              <p id="hookMetaLabel" class="subtext">4 Seconds • 540 × 960 px • Zero Watermark</p>
+            </div>
+            <div class="btn-group">
+              <button id="previewHookBtn" class="secondary-mini-btn">Play</button>
+              <button id="downloadHookBtn" class="download-btn">Download Video</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="hookCanvas" width="540" height="960"></canvas>
+          </div>
+          <p id="hookStatus" class="hint-text" style="text-align:center;margin-top:8px;">Ready to preview or download your clean Hook Video.</p>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>Auto-Generated Thumbnail / Cover</h2>
+              <p id="thumbSizeLabel" class="subtext">YouTube Long Video • 1280 × 720 px</p>
+            </div>
+            <button id="downloadThumbBtn" class="download-btn">Download PNG</button>
+          </div>
+
+          <div class="form-row" style="margin-bottom:12px;">
+            <div class="form-group">
+              <select id="platformSelect">
+                <option value="youtube_long">YouTube Long Video (16:9 Thumbnail)</option>
+                <option value="youtube_short">YouTube Shorts (9:16 Cover)</option>
+                <option value="tiktok_post">TikTok Post / Cover (9:16)</option>
+                <option value="insta_post">Instagram Post (1:1 Square)</option>
+                <option value="fb_post">Facebook Post (1.91:1 Landscape)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="thumbCanvas" width="1280" height="720"></canvas>
+          </div>
+
+          <div id="videoFrameControls" class="frame-controls hidden">
+            <label for="frameSlider">Scrub Video Frame: <span id="framePercentLabel">15%</span></label>
+            <input type="range" id="frameSlider" min="0" max="95" value="15" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Viral Hook Titles + Timed .SRT Subtitles & Social Caption -->
+      <div class="right-col">
+        <div class="card">
+          <h2>Click-Scored Hook Titles</h2>
+          <p class="subtext">Click any title to put it onto your Hook Video and Thumbnail above.</p>
+          <div id="titlesList"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>Auto-Generated .SRT Subtitles</h2>
+              <p class="subtext">Timed subtitles ready for CapCut, Premiere &amp; YouTube.</p>
+            </div>
+            <button id="downloadSrtBtn" class="download-btn">Download .SRT</button>
+          </div>
+          <textarea id="srtOutput" rows="7" readonly></textarea>
+        </div>
+
+        <div class="card">
+          <div class="caption-box" style="margin-top:0;">
+            <div class="caption-head">
+              <strong>Auto-Generated Social Caption &amp; Post Code</strong>
+              <div class="caption-actions">
+                <button id="regenCaptionBtn" class="mini-btn secondary-mini">New Style</button>
+                <button id="copyCaptionBtn" class="mini-btn">Copy All</button>
+              </div>
+            </div>
+            <div class="caption-controls">
+              <select id="captionStyleSelect">
+                <option value="engaging">Engaging &amp; Question Hook</option>
+                <option value="tutorial">Step-by-Step / Educational</option>
+                <option value="viral">Short Viral / Curiosity</option>
+                <option value="promo">Business / Link in Bio CTA</option>
+              </select>
+              <span id="postCodeBadge" class="auto-code-pill">Post ID: #AC-0000</span>
+            </div>
+            <div id="socialCaption"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Need help or custom creator tools? Contact <a href="mailto:aadityadhakal346@gmail.com">aadityadhakal346@gmail.com</a>
+    </footer>
+  </div>
+
+  <!-- Hidden Media Elements -->
+  <video id="hiddenVideo" muted playsinline style="display:none;"></video>
+  <img id="hiddenImage" alt="" style="display:none;" />
+
+  <!-- Single-Use 30-Day Pro Upgrade Modal -->
+  <div id="upgradeModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modalTitle">Upgrade to Pro Unlimited (30 Days)</h3>
+      <p id="modalDesc">Scan the Fonepay QR below to pay <strong>NPR 1,000 / month</strong>, then send your payment screenshot to receive a one-time 30-day Pro code.</p>
+
+      <div class="qr-wrapper">
+        <img src="payment-qr.png" alt="Fonepay QR Code" class="qr-image" />
+        <p class="qr-meta"><strong>Merchant:</strong> Yogesh Ayurved Medical Hall</p>
+        <p class="qr-meta"><strong>Location:</strong> Suddhodhan RM &bull; <strong>Terminal ID:</strong> 070563492</p>
+      </div>
+
+      <div class="email-proof-box">
+        <p><strong>Step 1: Send Screenshot To Get Your Single-Use Code</strong></p>
+        <div class="email-copy-row">
+          <span id="ownerEmail">aadityadhakal346@gmail.com</span>
+          <button id="copyEmailBtn" class="mini-btn">Copy Email</button>
+        </div>
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=aadityadhakal346@gmail.com&su=Pro%20Unlimited%20Payment%20Proof%20(NPR%201000)&body=Hello%2C%0A%0AI%20have%20paid%20NPR%201%2C000%20via%20Fonepay%20QR%20for%2030%20Days%20Unlimited%20Access.%20Please%20find%20my%20payment%20screenshot%20attached%20and%20send%20my%20single-use%20activation%20code.%0A%0AThank%20you!"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="email-btn"
+        >Send Payment Proof via Gmail</a>
+      </div>
+
+      <div class="activation-box">
+        <label for="activationCodeInput"><strong>Step 2: Enter One-Time Pro Code (Valid 30 Days)</strong></label>
+        <div class="activation-row">
+          <input type="text" id="activationCodeInput" placeholder="e.g. AC-30D-4696" />
+          <button id="activateCodeBtn" class="unlock-btn">Activate</button>
+        </div>
+        <p id="codeStatusMsg" class="code-status hidden"></p>
+      </div>
+
+      <button id="closeModalBtn" class="secondary-btn">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
